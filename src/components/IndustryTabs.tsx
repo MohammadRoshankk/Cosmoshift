@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { LiquidGlassTabs } from "./LiquidGlassTabs";
 
 const INDUSTRIES = [
   {
@@ -82,29 +83,22 @@ export function IndustryTabs() {
           Built for Businesses That Can&apos;t Afford to Miss a Lead.
         </h2>
 
-        {/* Tab Pills */}
-        <div className="mt-8 flex flex-wrap gap-2">
-          {INDUSTRIES.map((item, idx) => {
-            const active = idx === activeIndex;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setActiveIndex(idx);
-                  setPaused(true);
-                }}
-                className={`cs-transition rounded-full border px-4 py-2 text-xs font-semibold sm:text-sm ${
-                  active
-                    ? "border-[#0D1117] bg-[#0D1117] text-[#DCF263]"
-                    : "border-[#E2E8F0] bg-[#F7F8FA] text-[#525E71] hover:border-[#0D1117]/30 hover:text-[#0D1117]"
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
+        {/* Tab Pills with Apple Liquid Glass Sliding Zoom Selector */}
+        <LiquidGlassTabs
+          items={INDUSTRIES.map((item) => ({ id: item.id, label: item.label }))}
+          activeId={current.id}
+          onSelect={(id) => {
+            const idx = INDUSTRIES.findIndex((x) => x.id === id);
+            if (idx >= 0) {
+              setActiveIndex(idx);
+              setPaused(true);
+            }
+          }}
+          layoutId="industry-tabs-glass"
+          variant="light"
+          containerClassName="mt-8 inline-flex flex-wrap gap-1.5 rounded-3xl border border-[#E2E8F0] bg-[#F7F8FA] p-1.5"
+          itemClassName="px-4 py-2 text-xs font-semibold sm:text-sm"
+        />
 
         {/* Active Industry Split Panel */}
         <AnimatePresence mode="wait">

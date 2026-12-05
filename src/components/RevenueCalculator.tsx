@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { LiquidGlassTabs } from "./LiquidGlassTabs";
 
 type Currency = "AED" | "USD";
 
@@ -58,22 +59,18 @@ export function RevenueCalculator() {
             recovers.
           </p>
 
-          <div className="mt-7 inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 p-1">
-            {(["AED", "USD"] as Currency[]).map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => handleCurrencySwitch(c)}
-                className={`cs-transition rounded-full px-4 py-1.5 text-xs font-bold ${
-                  currency === c
-                    ? "bg-[#DCF263] text-[#0D1117]"
-                    : "text-[#94A3B8] hover:text-white"
-                }`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
+          <LiquidGlassTabs
+            items={[
+              { id: "AED", label: "AED" },
+              { id: "USD", label: "USD" },
+            ]}
+            activeId={currency}
+            onSelect={(id) => handleCurrencySwitch(id as Currency)}
+            layoutId="currency-toggle-glass"
+            variant="dark"
+            containerClassName="mt-7 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 p-1"
+            itemClassName="px-4 py-1.5 text-xs font-bold"
+          />
         </div>
 
         {/* Right Interactive Card */}

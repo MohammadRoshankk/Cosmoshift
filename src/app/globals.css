@@ -106,3 +106,50 @@ details[open] .cs-faq-chevron {
     animation: none;
   }
 }
+
+/* Clean contained Apple Liquid Glass interaction for standalone buttons & pill CTAs */
+@layer components {
+  button:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed),
+  a.cs-transition.rounded-full:not(.cs-tab-btn):not(.absolute):not(.fixed) {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  button:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed):hover,
+  a.cs-transition.rounded-full:not(.cs-tab-btn):not(.absolute):not(.fixed):hover {
+    transform: scale(1.05);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  button.w-full:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed):hover,
+  a.w-full.cs-transition.rounded-full:not(.cs-tab-btn):not(.absolute):not(.fixed):hover {
+    transform: scale(1.015);
+  }
+
+  button:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed):active,
+  a.cs-transition.rounded-full:not(.cs-tab-btn):not(.absolute):not(.fixed):active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed):hover,
+    a.cs-transition.rounded-full:not(.cs-tab-btn):not(.absolute):not(.fixed):hover,
+    button:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed):active,
+    a.cs-transition.rounded-full:not(.cs-tab-btn):not(.absolute):not(.fixed):active {
+      transform: none;
+    }
+  }
+}

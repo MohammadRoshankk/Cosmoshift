@@ -13,6 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import { CosmoshiftLogo } from "@/components/CosmoshiftLogo";
+import { LiquidGlassTabs } from "@/components/LiquidGlassTabs";
 import type { BookingRecord, LeadRecord } from "@/lib/supabase";
 
 export default function AdminPage() {
@@ -267,28 +268,34 @@ export default function AdminPage() {
 
             {/* Tabs + Search */}
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="inline-flex rounded-full border border-white/10 bg-[#0D1117] p-1">
-                <button
-                  type="button"
-                  onClick={() => setTab("leads")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold ${
-                    tab === "leads" ? "bg-[#DCF263] text-[#0D1117]" : "text-[#94A3B8]"
-                  }`}
-                >
-                  <Users className="h-3.5 w-3.5" />
-                  Leads ({leads.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTab("bookings")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold ${
-                    tab === "bookings" ? "bg-[#16C784] text-[#0D1117]" : "text-[#94A3B8]"
-                  }`}
-                >
-                  <Calendar className="h-3.5 w-3.5" />
-                  Bookings ({bookings.length})
-                </button>
-              </div>
+              <LiquidGlassTabs
+                items={[
+                  {
+                    id: "leads",
+                    label: (
+                      <>
+                        <Users className="h-3.5 w-3.5" />
+                        Leads ({leads.length})
+                      </>
+                    ),
+                  },
+                  {
+                    id: "bookings",
+                    label: (
+                      <>
+                        <Calendar className="h-3.5 w-3.5" />
+                        Bookings ({bookings.length})
+                      </>
+                    ),
+                  },
+                ]}
+                activeId={tab}
+                onSelect={(id) => setTab(id as "leads" | "bookings")}
+                layoutId="admin-tabs-glass"
+                variant="dark"
+                containerClassName="inline-flex gap-1.5 rounded-full border border-white/10 bg-[#0D1117] p-1"
+                itemClassName="px-4 py-2 text-xs font-semibold"
+              />
 
               <div className="relative w-full max-w-xs">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
