@@ -1,22 +1,23 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, Menu } from "lucide-react";
 import { LiquidGlassTabs } from "./LiquidGlassTabs";
 
 const NAV_LINKS = [
-  { id: "services", label: "Services", href: "#services" },
   { id: "industries", label: "Industries", href: "#industries" },
-  { id: "works", label: "Works", href: "#works" },
+  { id: "services", label: "Services", href: "#services" },
   { id: "calculator", label: "Calculator", href: "#calculator" },
+  { id: "works", label: "Works", href: "#works" },
   { id: "faq", label: "FAQ", href: "#faq" },
 ];
 
 export function FloatingPillNav() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string>("services");
+  const [activeId, setActiveId] = useState<string>("industries");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const manualClickUntilRef = useRef<number>(0);
 
   useEffect(() => {
     function handleScroll() {
@@ -30,6 +31,7 @@ export function FloatingPillNav() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
+        if (Date.now() < manualClickUntilRef.current) return;
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setActiveId(entry.target.id);
@@ -73,7 +75,10 @@ export function FloatingPillNav() {
         <LiquidGlassTabs
           items={NAV_LINKS}
           activeId={activeId}
-          onSelect={setActiveId}
+          onSelect={(id) => {
+            manualClickUntilRef.current = Date.now() + 750;
+            setActiveId(id);
+          }}
           layoutId="floating-pill-nav"
           variant="dark"
           containerClassName="hidden items-center gap-2 border-l border-white/15 pl-3.5 md:flex"
