@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/rate-limit";
 
 export async function GET() {
   const configured = Boolean(process.env.GROQ_API_KEY?.trim());
@@ -6,6 +7,13 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const limited = await enforceRateLimit(request, {
+    bucket: "stt",
+    limit: 30,
+    windowSeconds: 300,
+  });
+  if (limited) return limited;
+
   const apiKey = process.env.GROQ_API_KEY?.trim();
   if (!apiKey) {
     return NextResponse.json({ fallback: true, text: "" }, { status: 200 });

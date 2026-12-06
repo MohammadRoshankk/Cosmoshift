@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
+import { enforceRateLimit } from "@/lib/rate-limit";
 
 function escapeXml(unsafe: string): string {
   return unsafe
@@ -11,6 +12,13 @@ function escapeXml(unsafe: string): string {
 }
 
 export async function POST(request: NextRequest) {
+  const limited = await enforceRateLimit(request, {
+    bucket: "tts",
+    limit: 30,
+    windowSeconds: 300,
+  });
+  if (limited) return limited;
+
   let tts: MsEdgeTTS | null = null;
   try {
     const body = await request.json();

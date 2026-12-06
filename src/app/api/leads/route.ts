@@ -8,8 +8,16 @@ import {
   type LeadRecord,
 } from "@/lib/supabase";
 import { sendMetaCapiEvent } from "@/lib/meta-capi";
+import { enforceRateLimit } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
+  const limited = await enforceRateLimit(request, {
+    bucket: "leads",
+    limit: 10,
+    windowSeconds: 900,
+  });
+  if (limited) return limited;
+
   try {
     const body = await request.json();
 

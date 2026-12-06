@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/rate-limit";
 
 const OFF_TOPIC_PATTERN =
   /\b(python|javascript|java|c\+\+|html|css|sql|code|program|script|algorithm|weather|joke|poem|song|movie|recipe|capital of|who is the president|math|calculate|solve|translate)\b/i;
@@ -24,6 +25,13 @@ export function getFallbackBusinessPitch(businessRaw: string): string {
 }
 
 export async function POST(request: NextRequest) {
+  const limited = await enforceRateLimit(request, {
+    bucket: "ai-chat",
+    limit: 30,
+    windowSeconds: 300,
+  });
+  if (limited) return limited;
+
   try {
     const body = await request.json();
     const businessInput = String(body.text ?? "").trim();

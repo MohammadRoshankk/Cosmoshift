@@ -1,13 +1,25 @@
+import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin, readLocalDb, writeLocalDb } from "@/lib/supabase";
+import { enforceRateLimit } from "@/lib/rate-limit";
 
 function isAuthorized(request: NextRequest): boolean {
   const expected = process.env.ADMIN_PASSWORD || "cosmoshift2026";
   const provided = request.headers.get("x-admin-password") ?? "";
-  return provided === expected;
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
 }
 
 export async function GET(request: NextRequest) {
+  const limited = await enforceRateLimit(request, {
+    bucket: "admin",
+    limit: 20,
+    windowSeconds: 900,
+  });
+  if (limited) return limited;
+
   if (!isAuthorized(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -47,6 +59,13 @@ export async function GET(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
+  const limited = await enforceRateLimit(request, {
+    bucket: "admin",
+    limit: 20,
+    windowSeconds: 900,
+  });
+  if (limited) return limited;
+
   if (!isAuthorized(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

@@ -8,6 +8,7 @@ import {
   type BookingRecord,
 } from "@/lib/supabase";
 import { sendMetaCapiEvent } from "@/lib/meta-capi";
+import { enforceRateLimit } from "@/lib/rate-limit";
 
 const DUBAI_SLOTS = [
   "09:30",
@@ -21,6 +22,13 @@ const DUBAI_SLOTS = [
 ];
 
 export async function GET(request: NextRequest) {
+  const limited = await enforceRateLimit(request, {
+    bucket: "bookings-read",
+    limit: 60,
+    windowSeconds: 300,
+  });
+  if (limited) return limited;
+
   const { searchParams } = new URL(request.url);
   const date = searchParams.get("date");
 
@@ -60,8 +68,19 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const limited = await enforceRateLimit(request, {
+    bucket: "bookings-write",
+    limit: 10,
+    windowSeconds: 900,
+  });
+  if (limited) return limited;
+
   try {
     const body = await request.json();
+
+    if (body.website_hp && String(body.website_hp).trim() !== "") {
+      return NextResponse.json({ ok: true, id: "filtered" });
+    }
 
     const full_name = String(body.full_name ?? "").trim();
     const email = String(body.email ?? "").trim();
