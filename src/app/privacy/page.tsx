@@ -4,8 +4,11 @@ import { ArrowLeft } from "lucide-react";
 import { CosmoshiftLogo } from "@/components/CosmoshiftLogo";
 
 export const metadata = {
-  title: "Privacy Policy | Cosmoshift",
+  title: "Privacy Policy",
   description: "How Cosmoshift collects, stores, and protects your business contact and attribution data.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 export default function PrivacyPage() {

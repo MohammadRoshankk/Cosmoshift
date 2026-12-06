@@ -1,0 +1,25 @@
+# Cosmoshift
+
+> Autonomous AI Systems, Voice Receptionists & Workflow Automation Agency in Dubai, UAE.
+
+## Overview
+Cosmoshift builds production AI systems and custom software for Dubai and UAE businesses—combining AI voice agents, official WhatsApp & Instagram DM setters, CRM pipeline automation, and custom Next.js web and mobile platforms.
+
+## Core Solutions
+- **24/7 AI Voice Receptionist**: Answers inbound enquiries, qualifies leads, and books appointments in real time.
+- **WhatsApp & Instagram DM Setter**: Powered by official Meta Graph API & WhatsApp Business API in English and Arabic.
+- **CRM & Lead Revival Pipelines**: Syncs HubSpot, Zoho CRM, Pipedrive, GoHighLevel, Salesforce, and Supabase automatically.
+- **Reputation & Review Engine**: Automates post-visit follow-ups, invoicing reminders, and Google review routing.
+- **Custom Web & Mobile Apps**: Full-stack Next.js platforms, clinical software, legal marketplaces, and Android/iOS apps.
+
+## Primary Pages
+- Home: /
+- Book Free 30-Min AI Audit: /book
+- Privacy Policy: /privacy
+- Terms of Service: /terms
+- Data Deletion: /data-deletion
+
+## Contact
+- Location: Dubai, United Arab Emirates
+- Email: cosmoshift8@gmail.com
+- Phone / WhatsApp: +971 56 747 4001

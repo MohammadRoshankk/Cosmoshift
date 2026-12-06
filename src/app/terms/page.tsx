@@ -4,8 +4,11 @@ import { ArrowLeft } from "lucide-react";
 import { CosmoshiftLogo } from "@/components/CosmoshiftLogo";
 
 export const metadata = {
-  title: "Terms of Service | Cosmoshift",
+  title: "Terms of Service",
   description: "Terms of service for Cosmoshift AI automation consultations and systems.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {

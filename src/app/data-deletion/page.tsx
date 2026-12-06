@@ -4,8 +4,11 @@ import { ArrowLeft } from "lucide-react";
 import { CosmoshiftLogo } from "@/components/CosmoshiftLogo";
 
 export const metadata = {
-  title: "Data Deletion Instructions | Cosmoshift",
+  title: "Data Deletion Instructions",
   description: "How to request deletion of your contact or Meta-linked data from Cosmoshift.",
+  alternates: {
+    canonical: "/data-deletion",
+  },
 };
 
 export default function DataDeletionPage() {

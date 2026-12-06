@@ -1,47 +1,93 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans, Noto_Sans_Arabic } from "next/font/google";
 import Script from "next/script";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const displayFont = Bricolage_Grotesque({
   variable: "--cs-font-display",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const bodyFont = Plus_Jakarta_Sans({
   variable: "--cs-font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const arabicFont = Noto_Sans_Arabic({
   variable: "--cs-font-arabic",
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://cosmoshift.ai";
 const metaDomainVerification = process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION;
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#050811",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Cosmoshift | Autonomous AI Systems & Automation Agency Dubai",
-  description:
-    "You run the business. Cosmoshift's AI systems run the busywork—voice receptionists, WhatsApp & IG DM setters, CRM pipelines, and custom web & mobile apps.",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: {
+    default: `${SITE_NAME} | ${SITE_TAGLINE}`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "AI Automation Agency Dubai",
+    "AI Voice Receptionist UAE",
+    "WhatsApp AI Bot Dubai",
+    "Instagram DM Automation UAE",
+    "CRM Workflow Automation Dubai",
+    "Business Process Automation UAE",
+    "Custom Web App Development Dubai",
+    "Mobile App Development UAE",
+    "Cosmoshift",
+  ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
-    url: siteUrl,
-    siteName: "Cosmoshift",
-    title: "Cosmoshift | Autonomous AI Systems & Automation Agency Dubai",
+    locale: "en_AE",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} | ${SITE_TAGLINE}`,
     description:
       "24/7 AI voice receptionists, WhatsApp & IG DM setters, CRM automation, and custom web & mobile apps built for Dubai businesses.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cosmoshift | Autonomous AI Systems & Automation Agency Dubai",
+    title: `${SITE_NAME} | ${SITE_TAGLINE}`,
     description:
       "You run the business. Cosmoshift's AI systems run the busywork—wired into your CRM & WhatsApp.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: ["/icon.svg"],
   },
   other: metaDomainVerification
     ? { "facebook-domain-verification": metaDomainVerification }
