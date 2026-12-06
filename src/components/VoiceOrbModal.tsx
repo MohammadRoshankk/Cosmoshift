@@ -1283,21 +1283,33 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
     }
   }
 
-  async function startGeminiLiveCall(): Promise<boolean> {
+  async function startGeminiLiveCall(preUnlockedPlayer?: Pcm24kPlayer): Promise<boolean> {
     try {
+      const player =
+        preUnlockedPlayer ??
+        new Pcm24kPlayer((speaking) => {
+          isSpeakingRef.current = speaking;
+          setSpeakingUi(speaking);
+        });
+      geminiPlayerRef.current = player;
+
       const tokenRes = await fetch("/api/gemini-live", { method: "POST" });
-      if (!tokenRes.ok) return false;
+      if (!tokenRes.ok) {
+        player.dispose();
+        if (geminiPlayerRef.current === player) geminiPlayerRef.current = null;
+        return false;
+      }
       const { token, model } = (await tokenRes.json()) as {
         token?: string;
         model?: string;
       };
-      if (!token || !model) return false;
+      if (!token || !model) {
+        player.dispose();
+        if (geminiPlayerRef.current === player) geminiPlayerRef.current = null;
+        return false;
+      }
 
-      const player = new Pcm24kPlayer((speaking) => {
-        isSpeakingRef.current = speaking;
-        setSpeakingUi(speaking);
-      });
-      geminiPlayerRef.current = player;
+      setGeminiEnabled(true);
 
       const ai = new GoogleGenAI({
         apiKey: token,
@@ -1593,10 +1605,15 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
 
     unlockAudioElementOnClick();
 
-    if (geminiEnabled) {
-      const ok = await startGeminiLiveCall();
-      if (ok) return;
-    }
+    // Synchronously unlock Web Audio inside the click gesture before any await
+    const unlockedPlayer = new Pcm24kPlayer((speaking) => {
+      isSpeakingRef.current = speaking;
+      setSpeakingUi(speaking);
+    });
+    unlockedPlayer.unlock();
+
+    const ok = await startGeminiLiveCall(unlockedPlayer);
+    if (ok) return;
 
     // Request mic permission upfront BEFORE the AI speaks (legacy fallback)
     if (typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia) {
@@ -1876,14 +1893,9 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            {geminiEnabled ? (
+            {geminiEnabled || whisperEnabled ? (
               <span className="rounded-full border border-[#16C784]/40 bg-[#16C784]/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#16C784]">
-                Gemini 3.8 Live
-                Live Voice AI
-              </span>
-            ) : whisperEnabled ? (
-              <span className="rounded-full border border-[#DCF263]/30 bg-[#DCF263]/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#DCF263]">
-                Whisper AI STT
+                Cosmoshift AI
               </span>
             ) : (
               <div className="inline-flex rounded-full border border-white/10 bg-white/5 p-0.5 text-[10px] font-semibold">
@@ -1922,8 +1934,7 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
             Cosmoshift &middot; Business Automation Voice Agent
           </h2>
           <p className="mt-0.5 text-[11px] text-[#94A3B8]">
-            Free 2.5-min AI call &middot; {geminiEnabled ? "Gemini 3.8 Live" : "Neural Voice"} &middot; Business workflows only
-            Free 2.5-min AI call &middot; Neural Voice &middot; Business workflows only
+            Free 2.5-min AI call &middot; Cosmoshift AI &middot; Business workflows only
           </p>
 
           {stage !== "summary" ? (
@@ -2219,7 +2230,7 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
               onChange={(e) => setTextInput(e.target.value)}
               placeholder={
                 transcribing
-                  ? "Transcribing with Whisper AI..."
+                  ? "Listening with Cosmoshift AI..."
                   : listening
                   ? "Speak freely or type here..."
                   : micSupported

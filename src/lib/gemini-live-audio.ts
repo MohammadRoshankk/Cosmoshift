@@ -63,7 +63,7 @@ export class Pcm24kPlayer {
         (window as unknown as { webkitAudioContext?: typeof AudioContext })
           .webkitAudioContext;
       if (!AudioCtx) return null;
-      this.ctx = new AudioCtx({ sampleRate: 24000 });
+      this.ctx = new AudioCtx();
       this.nextStartTime = 0;
     }
     if (this.ctx.state === "suspended") {
@@ -72,48 +72,76 @@ export class Pcm24kPlayer {
     return this.ctx;
   }
 
+  /**
+   * Must be called synchronously inside a user gesture (click/tap) so the
+   * browser allows subsequent WebSocket audio playback without autoplay blocking.
+   */
+  unlock(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    if (ctx.state === "suspended") {
+      void ctx.resume();
+    }
+    try {
+      const silent = ctx.createBuffer(1, 1, 24000);
+      const src = ctx.createBufferSource();
+      src.buffer = silent;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {
+      // Ignore unlock edge cases
+    }
+  }
+
   enqueueBase64Pcm(base64: string): void {
     const ctx = this.ensureContext();
     if (!ctx || !base64) return;
 
-    const binary = atob(base64);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i);
-    }
+    try {
+      const binary = atob(base64);
+      const usableLen = binary.length - (binary.length % 2);
+      if (usableLen < 2) return;
 
-    const int16 = new Int16Array(bytes.buffer);
-    if (int16.length === 0) return;
-
-    const float32 = new Float32Array(int16.length);
-    for (let i = 0; i < int16.length; i++) {
-      float32[i] = int16[i] / 0x8000;
-    }
-
-    const audioBuffer = ctx.createBuffer(1, float32.length, 24000);
-    audioBuffer.copyToChannel(float32, 0);
-
-    const source = ctx.createBufferSource();
-    source.buffer = audioBuffer;
-    source.connect(ctx.destination);
-
-    const now = ctx.currentTime;
-    const startAt = Math.max(now + 0.015, this.nextStartTime);
-    this.nextStartTime = startAt + audioBuffer.duration;
-
-    this.activeSources.add(source);
-    if (this.activeSources.size === 1) {
-      this.onSpeakingChange?.(true);
-    }
-
-    source.onended = () => {
-      this.activeSources.delete(source);
-      if (this.activeSources.size === 0) {
-        this.onSpeakingChange?.(false);
+      const bytes = new Uint8Array(usableLen);
+      for (let i = 0; i < usableLen; i++) {
+        bytes[i] = binary.charCodeAt(i);
       }
-    };
 
-    source.start(startAt);
+      const int16 = new Int16Array(bytes.buffer);
+      if (int16.length === 0) return;
+
+      const float32 = new Float32Array(int16.length);
+      for (let i = 0; i < int16.length; i++) {
+        float32[i] = int16[i] / 0x8000;
+      }
+
+      const audioBuffer = ctx.createBuffer(1, float32.length, 24000);
+      audioBuffer.copyToChannel(float32, 0);
+
+      const source = ctx.createBufferSource();
+      source.buffer = audioBuffer;
+      source.connect(ctx.destination);
+
+      const now = ctx.currentTime;
+      const startAt = Math.max(now + 0.015, this.nextStartTime);
+      this.nextStartTime = startAt + audioBuffer.duration;
+
+      this.activeSources.add(source);
+      if (this.activeSources.size === 1) {
+        this.onSpeakingChange?.(true);
+      }
+
+      source.onended = () => {
+        this.activeSources.delete(source);
+        if (this.activeSources.size === 0) {
+          this.onSpeakingChange?.(false);
+        }
+      };
+
+      source.start(startAt);
+    } catch {
+      // Ignore malformed/partial audio chunks without stalling stream
+    }
   }
 
   clear(): void {
