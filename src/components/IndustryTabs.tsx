@@ -96,7 +96,7 @@ export function IndustryTabs() {
           }}
           layoutId="industry-tabs-glass"
           variant="light"
-          containerClassName="mt-8 inline-flex flex-wrap gap-1.5 rounded-3xl border border-[#E2E8F0] bg-[#F7F8FA] p-1.5"
+          containerClassName="cs-no-scrollbar mt-8 flex max-w-full gap-1.5 overflow-x-auto whitespace-nowrap rounded-full border border-[#E2E8F0] bg-[#F7F8FA] p-1.5 sm:inline-flex sm:flex-wrap sm:rounded-3xl"
           itemClassName="px-4 py-2 text-xs font-semibold sm:text-sm"
         />
 

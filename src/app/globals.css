@@ -18,6 +18,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     font-family: var(--cs-font-body), var(--cs-font-arabic), system-ui, sans-serif;
     font-size: 16px;
@@ -125,18 +130,20 @@ details[open] .cs-faq-chevron {
       border-color 0.2s ease;
   }
 
-  button:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed):hover,
-  a.cs-transition.rounded-full:not(.cs-tab-btn):not(.absolute):not(.fixed):hover {
-    transform: scale(1.05);
-    box-shadow:
-      0 8px 24px rgba(0, 0, 0, 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.14);
-  }
+  @media (hover: hover) and (pointer: fine) {
+    button:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed):hover,
+    a.cs-transition.rounded-full:not(.cs-tab-btn):not(.absolute):not(.fixed):hover {
+      transform: scale(1.05);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+    }
 
-  button.w-full:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed):hover,
-  a.w-full.cs-transition.rounded-full:not(.cs-tab-btn):not(.absolute):not(.fixed):hover {
-    transform: scale(1.015);
+    button.w-full:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed):hover,
+    a.w-full.cs-transition.rounded-full:not(.cs-tab-btn):not(.absolute):not(.fixed):hover {
+      transform: scale(1.015);
+    }
   }
 
   button:not(:disabled):not(.cs-tab-btn):not(.absolute):not(.fixed):active,
@@ -152,4 +159,13 @@ details[open] .cs-faq-chevron {
       transform: none;
     }
   }
+}
+
+.cs-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.cs-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

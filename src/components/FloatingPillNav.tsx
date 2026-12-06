@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, Menu } from "lucide-react";
 import { LiquidGlassTabs } from "./LiquidGlassTabs";
+import { CosmoshiftLogo } from "./CosmoshiftLogo";
 
 const NAV_LINKS = [
   { id: "industries", label: "Industries", href: "#industries" },
@@ -52,7 +53,7 @@ export function FloatingPillNav() {
     <header className="fixed inset-x-0 top-4 z-40 flex flex-col items-center px-4">
       <nav
         aria-label="Primary navigation"
-        className={`cs-transition flex h-[52px] w-full max-w-[780px] items-center justify-between rounded-full border px-4 shadow-[0_8px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-[28px] ${
+        className={`cs-transition flex h-[52px] w-full max-w-[820px] items-center justify-between rounded-full border px-4 shadow-[0_8px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-[28px] ${
           scrolled
             ? "border-white/15 bg-[#0D1117]/85"
             : "border-white/15 bg-[#0D1117]/50"
@@ -61,14 +62,9 @@ export function FloatingPillNav() {
         {/* Brand */}
         <a
           href="#hero"
-          className="inline-flex shrink-0 items-center gap-2 font-display text-sm font-bold tracking-tight text-white"
+          className="inline-flex shrink-0 items-center"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#DCF263] text-xs font-extrabold text-[#0D1117]">
-            C
-          </span>
-          <span>
-            Cosmoshift<span className="text-[#16C784]">.</span>
-          </span>
+          <CosmoshiftLogo size="sm" />
         </a>
 
         {/* Desktop Links with Apple Liquid Glass Sliding Zoom Selector */}

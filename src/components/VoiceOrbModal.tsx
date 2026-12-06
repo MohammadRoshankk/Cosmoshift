@@ -1848,7 +1848,7 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
       aria-modal="true"
       aria-label="Cosmoshift 2.5-Minute Voice Agent"
     >
-      <div className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0D1117] p-5 text-white shadow-2xl sm:p-7">
+      <div className="relative flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0D1117] p-4 text-white shadow-2xl sm:p-7">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -1872,6 +1872,7 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
           <div className="flex items-center gap-2">
             {geminiEnabled ? (
               <span className="rounded-full border border-[#16C784]/40 bg-[#16C784]/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#16C784]">
+                Gemini 3.8 Live
                 Live Voice AI
               </span>
             ) : whisperEnabled ? (
@@ -1915,6 +1916,7 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
             Cosmoshift &middot; Business Automation Voice Agent
           </h2>
           <p className="mt-0.5 text-[11px] text-[#94A3B8]">
+            Free 2.5-min AI call &middot; {geminiEnabled ? "Gemini 3.8 Live" : "Neural Voice"} &middot; Business workflows only
             Free 2.5-min AI call &middot; Neural Voice &middot; Business workflows only
           </p>
 
@@ -2135,7 +2137,7 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
                   ? "Quick-type WhatsApp (e.g. +971 56 747 4001) or speak..."
                   : "Quick-type email (100% exact, e.g. name@gmail.com) or speak..."
               }
-              className="flex-1 bg-transparent text-xs font-medium text-white placeholder:text-[#DCF263]/65 focus:outline-none"
+              className="flex-1 bg-transparent text-base font-medium text-white placeholder:text-[#DCF263]/65 focus:outline-none sm:text-xs"
             />
             <button
               type="submit"
@@ -2218,7 +2220,7 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
                   ? "Type your reply or tap Speak Now..."
                   : "Microphone unavailable — type your reply here..."
               }
-              className="flex-1 bg-transparent text-xs text-white placeholder:text-slate-500 focus:outline-none"
+              className="flex-1 bg-transparent text-base text-white placeholder:text-slate-500 focus:outline-none sm:text-xs"
             />
             <button
               type="submit"

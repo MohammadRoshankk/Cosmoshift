@@ -152,7 +152,7 @@ export function FloatingDock() {
   return (
     <>
       {chatOpen ? (
-        <div className="fixed bottom-36 right-4 z-50 flex w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0B101E] text-white shadow-[0_24px_80px_rgba(0,0,0,0.75)] md:bottom-24 md:right-6">
+        <div className="fixed bottom-[136px] left-3 right-3 z-50 flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0B101E] text-white shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:left-auto sm:right-6 sm:w-full sm:max-w-sm md:bottom-24">
           <div className="flex items-center justify-between border-b border-white/10 bg-[#050811] px-4 py-3">
             <div className="flex items-center gap-2.5">
               <span className="h-2 w-2 rounded-full bg-[#DCF263]" />
@@ -218,7 +218,7 @@ export function FloatingDock() {
                       value={leadName}
                       onChange={(e) => setLeadName(e.target.value)}
                       placeholder="Full Name *"
-                      className="w-full rounded-lg border border-white/10 bg-[#0B101E] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-[#DCF263] focus:outline-none"
+                      className="w-full rounded-lg border border-white/10 bg-[#0B101E] px-2.5 py-2 text-base text-white placeholder:text-slate-500 focus:border-[#DCF263] focus:outline-none sm:py-1.5 sm:text-xs"
                     />
                     <input
                       id="chat-lead-phone"
@@ -228,7 +228,7 @@ export function FloatingDock() {
                       value={leadPhone}
                       onChange={(e) => setLeadPhone(e.target.value)}
                       placeholder="WhatsApp / Phone *"
-                      className="w-full rounded-lg border border-white/10 bg-[#0B101E] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-[#DCF263] focus:outline-none"
+                      className="w-full rounded-lg border border-white/10 bg-[#0B101E] px-2.5 py-2 text-base text-white placeholder:text-slate-500 focus:border-[#DCF263] focus:outline-none sm:py-1.5 sm:text-xs"
                     />
                     <input
                       id="chat-lead-email"
@@ -238,7 +238,7 @@ export function FloatingDock() {
                       value={leadEmail}
                       onChange={(e) => setLeadEmail(e.target.value)}
                       placeholder="Work Email *"
-                      className="w-full rounded-lg border border-white/10 bg-[#0B101E] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-[#DCF263] focus:outline-none"
+                      className="w-full rounded-lg border border-white/10 bg-[#0B101E] px-2.5 py-2 text-base text-white placeholder:text-slate-500 focus:border-[#DCF263] focus:outline-none sm:py-1.5 sm:text-xs"
                     />
                     {leadError ? <p className="text-[11px] text-rose-300">{leadError}</p> : null}
                     <button
@@ -287,7 +287,7 @@ export function FloatingDock() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about AI agents, CRM, WhatsApp..."
-              className="flex-1 bg-transparent px-2 text-xs text-white placeholder:text-slate-500 focus:outline-none"
+              className="flex-1 bg-transparent px-2 text-base text-white placeholder:text-slate-500 focus:outline-none sm:text-xs"
             />
             <button
               type="submit"

@@ -268,7 +268,7 @@ export function LandingPage() {
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(105deg,rgba(5,8,17,0.96)_0%,rgba(5,8,17,0.92)_38%,rgba(5,8,17,0.52)_64%,rgba(5,8,17,0.08)_100%)] md:bg-[linear-gradient(105deg,rgba(5,8,17,1)_0%,rgba(5,8,17,0.96)_34%,rgba(5,8,17,0.48)_58%,rgba(5,8,17,0.05)_100%)]"
+            className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(180deg,rgba(5,8,17,0.92)_0%,rgba(5,8,17,0.88)_55%,rgba(5,8,17,0.72)_100%)] md:bg-[linear-gradient(105deg,rgba(5,8,17,1)_0%,rgba(5,8,17,0.96)_34%,rgba(5,8,17,0.48)_58%,rgba(5,8,17,0.05)_100%)]"
             aria-hidden="true"
           />
 
@@ -300,10 +300,10 @@ export function LandingPage() {
                 agents, and custom web &amp; mobile products.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                 <Link
                   href="/book"
-                  className="cs-transition inline-flex items-center gap-2 rounded-full bg-[#16C784] px-6 py-3.5 text-sm font-bold text-[#0D1117] shadow-[0_0_28px_rgba(22,199,132,0.35)] hover:bg-[#20E89C]"
+                  className="cs-transition inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#16C784] px-6 py-3.5 text-sm font-bold text-[#0D1117] shadow-[0_0_28px_rgba(22,199,132,0.35)] hover:bg-[#20E89C] sm:w-auto"
                 >
                   Book My Free AI Audit
                   <ArrowRight className="h-4 w-4" />
@@ -312,7 +312,7 @@ export function LandingPage() {
                 <button
                   type="button"
                   onClick={() => setVoiceOrbOpen(true)}
-                  className="cs-transition inline-flex items-center gap-2 rounded-full border border-[#DCF263]/40 bg-[#DCF263]/10 px-6 py-3.5 text-sm font-semibold text-[#DCF263] hover:bg-[#DCF263]/20"
+                  className="cs-transition inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#DCF263]/40 bg-[#DCF263]/10 px-6 py-3.5 text-sm font-semibold text-[#DCF263] hover:bg-[#DCF263]/20 sm:w-auto"
                 >
                   <Mic className="h-4 w-4" />
                   Talk to Cosmoshift AI
@@ -725,10 +725,10 @@ export function LandingPage() {
               automation blueprint.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
                 href="/book"
-                className="cs-transition inline-flex items-center gap-2 rounded-full bg-[#16C784] px-7 py-4 text-sm font-bold text-[#0D1117] shadow-[0_0_30px_rgba(22,199,132,0.35)] hover:bg-[#20E89C]"
+                className="cs-transition inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#16C784] px-7 py-4 text-sm font-bold text-[#0D1117] shadow-[0_0_30px_rgba(22,199,132,0.35)] hover:bg-[#20E89C] sm:w-auto"
               >
                 Book My 30-Minute Free Audit
                 <ArrowRight className="h-4 w-4" />
@@ -736,7 +736,7 @@ export function LandingPage() {
               <button
                 type="button"
                 onClick={() => setVoiceOrbOpen(true)}
-                className="cs-transition inline-flex items-center gap-2 rounded-full border border-[#DCF263]/40 bg-[#DCF263]/10 px-7 py-4 text-sm font-semibold text-[#DCF263] hover:bg-[#DCF263]/20"
+                className="cs-transition inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#DCF263]/40 bg-[#DCF263]/10 px-7 py-4 text-sm font-semibold text-[#DCF263] hover:bg-[#DCF263]/20 sm:w-auto"
               >
                 <Mic className="h-4 w-4" />
                 Try Voice Agent Demo

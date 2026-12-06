@@ -19,25 +19,29 @@ export default function OpenGraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-          <div
-            style={{
-              width: "44px",
-              height: "44px",
-              borderRadius: "10px",
-              background: "#DCF263",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#0D1117",
-              fontSize: "24px",
-              fontWeight: 800,
-            }}
+        <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+          <svg
+            width="64"
+            height="36"
+            viewBox="0 0 275 156"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            C
-          </div>
-          <span style={{ fontSize: "28px", fontWeight: 700, letterSpacing: "-0.02em" }}>
-            Cosmoshift.
+            <path
+              d="M158 0H64C28.6538 0 0 28.6538 0 64C0 99.3462 28.6538 128 64 128H128L157 97H64C45.7746 97 31 82.2254 31 64C31 45.7746 45.7746 31 64 31H127L158 0Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M153 29H229C253.853 29 274 44.5 274 58H124L153 29Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M123 69H239C260 69 275 88 275 112.5C275 136.5 255 156 228 156H119L149 126H228C236.5 126 243 119.5 243 111.5C243 103.5 236.5 97 228 97H151L123 69Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+          <span style={{ fontSize: "24px", fontWeight: 600, letterSpacing: "0.24em" }}>
+            COSMOSHIFT
           </span>
           <span
             style={{
