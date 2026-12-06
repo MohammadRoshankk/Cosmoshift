@@ -169,3 +169,9 @@ details[open] .cs-faq-chevron {
 .cs-no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Skip off-screen layout & paint work for below-the-fold sections until scrolled near */
+.cs-defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}

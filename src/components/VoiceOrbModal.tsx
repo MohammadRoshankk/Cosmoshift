@@ -1696,7 +1696,7 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
     return () => clearInterval(interval);
   }, [endCall, stage]);
 
-  // Reset cleanly when modal closes
+  // Reset cleanly when modal closes or unmounts
   useEffect(() => {
     if (!open) {
       stopAudioAndSpeech();
@@ -1704,6 +1704,12 @@ export function VoiceOrbModal({ open, onClose }: VoiceOrbModalProps) {
       setSecondsLeft(CALL_DURATION_SECONDS);
     }
   }, [open, stopAudioAndSpeech, updateStage]);
+
+  useEffect(() => {
+    return () => {
+      stopAudioAndSpeech();
+    };
+  }, [stopAudioAndSpeech]);
 
   // Auto-scroll transcript container
   useEffect(() => {

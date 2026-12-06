@@ -31,7 +31,7 @@ export function Hero3DCanvas() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           onError={() => setVideoFailed(true)}
           className="relative z-[1] h-full w-full object-cover object-center opacity-95 mix-blend-lighten md:translate-x-[22%] md:scale-[1.04] lg:translate-x-[24%]"
         />

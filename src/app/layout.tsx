@@ -109,6 +109,14 @@ export default function RootLayout({
       lang="en"
       className={`${displayFont.variable} ${bodyFont.variable} ${arabicFont.variable} scroll-smooth`}
     >
+      <head>
+        <link
+          rel="preconnect"
+          href="https://www.mytaskengine.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://www.mytaskengine.com" />
+      </head>
       <body className="antialiased bg-[#050811] text-[#F8FAFC] selection:bg-[#DCF263] selection:text-[#0D1117]">
         {activeTag ? (
           <>

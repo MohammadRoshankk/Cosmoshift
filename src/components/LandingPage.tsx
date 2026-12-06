@@ -24,26 +24,23 @@ import { IndustryTabs } from "./IndustryTabs";
 import { RevenueCalculator } from "./RevenueCalculator";
 import { WorksAndReviewsSection } from "./WorksAndReviewsSection";
 import { LeadForm } from "./LeadForm";
-import { PrivacyModal } from "./PrivacyModal";
 import { CookieBanner } from "./CookieBanner";
-import { FloatingDock } from "./FloatingDock";
+import { Hero3DCanvas } from "./Hero3DCanvas";
 import { trackMetaPixelEvent } from "@/lib/attribution";
 import { HOME_FAQS } from "@/lib/seo";
 
-const Hero3DCanvas = dynamic(
-  () => import("./Hero3DCanvas").then((mod) => mod.Hero3DCanvas),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-[320px] w-full items-center justify-center sm:h-[420px] lg:h-[500px]">
-        <div className="h-44 w-44 animate-pulse rounded-full bg-[radial-gradient(circle,rgba(22,199,132,0.28),transparent_70%)]" />
-      </div>
-    ),
-  }
-);
-
 const VoiceOrbModal = dynamic(
   () => import("./VoiceOrbModal").then((mod) => mod.VoiceOrbModal),
+  { ssr: false }
+);
+
+const PrivacyModal = dynamic(
+  () => import("./PrivacyModal").then((mod) => mod.PrivacyModal),
+  { ssr: false }
+);
+
+const FloatingDock = dynamic(
+  () => import("./FloatingDock").then((mod) => mod.FloatingDock),
   { ssr: false }
 );
 
@@ -429,7 +426,7 @@ export function LandingPage() {
         <IndustryTabs />
 
         {/* 6. Combined Services: Cosmoshift × Engine Room + Digital Products (#services) */}
-        <section id="services" className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-20 text-[#0D1117]">
+        <section id="services" className="cs-defer-section border-t border-[#E2E8F0] bg-[#F7F8FA] py-20 text-[#0D1117]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3">
               <span className="h-px w-6 bg-[#16C784]" />
@@ -616,7 +613,7 @@ export function LandingPage() {
         <WorksAndReviewsSection />
 
         {/* 10. Quick Strategy Call Form + FAQ (#request & #faq) */}
-        <section id="faq" className="border-t border-[#E2E8F0] bg-[#F7F8FA] py-20 text-[#0D1117]">
+        <section id="faq" className="cs-defer-section border-t border-[#E2E8F0] bg-[#F7F8FA] py-20 text-[#0D1117]">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             {/* Inline Lead Form Card (#request) */}
             <div
@@ -679,7 +676,7 @@ export function LandingPage() {
         {/* 10. Final Grid CTA (#book) */}
         <section
           id="book"
-          className="relative overflow-hidden bg-[#0D1117] py-20 text-white"
+          className="cs-defer-section relative overflow-hidden bg-[#0D1117] py-20 text-white"
         >
           <div
             className="cs-grid-bg pointer-events-none absolute inset-0 opacity-70"
@@ -796,8 +793,12 @@ export function LandingPage() {
         </a>
       </div>
 
-      <VoiceOrbModal open={voiceOrbOpen} onClose={() => setVoiceOrbOpen(false)} />
-      <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      {voiceOrbOpen ? (
+        <VoiceOrbModal open={voiceOrbOpen} onClose={() => setVoiceOrbOpen(false)} />
+      ) : null}
+      {privacyOpen ? (
+        <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      ) : null}
       <CookieBanner />
       <FloatingDock />
     </div>
